@@ -237,6 +237,24 @@ describe('CanvasWorkspace 画布工作区', () => {
     expect(screen.getByText('从组件库开始设计')).toBeInTheDocument();
   });
 
+  it('图层悬停时在画布上标注对应部件，隐藏部件不标注', () => {
+    render(<CanvasWorkspace />);
+    expect(screen.queryByTestId('layer-hover-highlight')).not.toBeInTheDocument();
+
+    act(() => state().setHoveredWidgetId('r2'));
+    expect(screen.getByTestId('hover-highlight-r2')).toBeInTheDocument();
+    expect(screen.getByTestId('hover-highlight-r2')).toHaveTextContent('矩形');
+    expect(screen.getByTestId('hover-highlight-r2').style.transform).toContain('translate(600px, 500px)');
+    expect(screen.getByTestId('hover-highlight-r2').style.width).toBe('200px');
+    expect(screen.getByTestId('hover-highlight-r2').style.height).toBe('100px');
+
+    act(() => state().setHoveredWidgetId('r3'));
+    expect(screen.queryByTestId('layer-hover-highlight')).not.toBeInTheDocument();
+
+    act(() => state().setHoveredWidgetId(null));
+    expect(screen.queryByTestId('hover-highlight-r2')).not.toBeInTheDocument();
+  });
+
   it('点击部件选择 / Shift 追加，点击空白清除选择', () => {
     render(<CanvasWorkspace />);
     const board = screen.getByTestId('board-frame');

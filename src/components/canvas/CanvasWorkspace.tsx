@@ -38,6 +38,7 @@ export function CanvasWorkspace() {
   const showGrid = useEditorStore((state) => state.showGrid);
   const applyFitZoom = useEditorStore((state) => state.applyFitZoom);
   const addWidget = useEditorStore((state) => state.addWidget);
+  const hoveredWidgetId = useEditorStore((state) => state.hoveredWidgetId);
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -71,6 +72,11 @@ export function CanvasWorkspace() {
   });
 
   const visibleWidgets = useMemo(() => widgets.filter((widget) => widget.visible), [widgets]);
+  const hoveredWidget = useMemo(
+    () =>
+      hoveredWidgetId ? widgets.find((widget) => widget.id === hoveredWidgetId && widget.visible) : undefined,
+    [hoveredWidgetId, widgets],
+  );
 
   /** 客户端坐标 → 画板坐标 */
   const toBoardPoint = useCallback(
@@ -245,6 +251,38 @@ export function CanvasWorkspace() {
                 {visibleWidgets.map((widget) => (
                   <WidgetView key={widget.id} widget={widget} boardTheme={board.theme} />
                 ))}
+
+                {/* 图层列表悬停时在画布上以虚线框 + 名称标签标注对应部件 */}
+                {hoveredWidget && (
+                  <div
+                    data-testid="layer-hover-highlight"
+                    className="tw:pointer-events-none tw:absolute tw:inset-0 tw:z-[9200]"
+                  >
+                    <div
+                      data-testid={`hover-highlight-${hoveredWidget.id}`}
+                      style={{
+                        position: 'absolute',
+                        left: 0,
+                        top: 0,
+                        width: hoveredWidget.width,
+                        height: hoveredWidget.height,
+                        transform: `translate(${hoveredWidget.x}px, ${hoveredWidget.y}px) rotate(${hoveredWidget.rotation}deg)`,
+                        transformOrigin: 'center center',
+                        border: '2px dashed var(--primary)',
+                        borderRadius: 4,
+                        backgroundColor: 'color-mix(in srgb, var(--primary) 8%, transparent)',
+                        boxShadow: '0 0 0 1px color-mix(in srgb, var(--primary) 22%, transparent)',
+                      }}
+                    >
+                      <span
+                        className="tw:absolute tw:top-1.5 tw:left-1.5 tw:inline-flex tw:max-w-[calc(100%-12px)] tw:items-center tw:truncate tw:rounded-md tw:bg-primary tw:px-2 tw:py-1 tw:text-[13px] tw:font-medium tw:leading-none tw:text-primary-foreground tw:shadow-sm"
+                        style={{ transform: `scale(${1 / zoom})`, transformOrigin: 'top left' }}
+                      >
+                        {hoveredWidget.name}
+                      </span>
+                    </div>
+                  </div>
+                )}
 
                 {widgets.length === 0 && (
                   <div

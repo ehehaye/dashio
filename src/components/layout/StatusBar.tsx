@@ -10,17 +10,22 @@ import { SimpleTooltip } from '@/components/ui/tooltip';
 import { MAX_ZOOM, MIN_ZOOM } from '@/lib/constants';
 import { cn, formatZoom } from '@/lib/utils';
 import { useEditorStore } from '@/store/editor-store';
+import { HistoryActionIcon } from './HistoryActionIcon';
 
 const pillButton =
   'tw:inline-flex tw:h-7 tw:min-w-7 tw:items-center tw:justify-center tw:gap-1 tw:whitespace-nowrap tw:rounded-lg tw:px-2 tw:text-xs tw:font-medium tw:transition-all tw:outline-none tw:focus-visible:ring-2 tw:focus-visible:ring-ring/40';
 
-/** 底部悬浮状态栏：缩放控制、网格开关、部件统计与帮助入口 */
+/** 底部悬浮状态栏：撤销重做、缩放控制、网格开关、部件统计与帮助入口 */
 export function StatusBar() {
   const zoom = useEditorStore((state) => state.zoom);
   const zoomMode = useEditorStore((state) => state.zoomMode);
   const showGrid = useEditorStore((state) => state.showGrid);
   const total = useEditorStore((state) => state.project.widgets.length);
   const selectedCount = useEditorStore((state) => state.selectedIds.length);
+  const canUndo = useEditorStore((state) => state.past.length > 0);
+  const canRedo = useEditorStore((state) => state.future.length > 0);
+  const undo = useEditorStore((state) => state.undo);
+  const redo = useEditorStore((state) => state.redo);
   const setZoom = useEditorStore((state) => state.setZoom);
   const zoomBy = useEditorStore((state) => state.zoomBy);
   const toggleGrid = useEditorStore((state) => state.toggleGrid);
@@ -34,6 +39,40 @@ export function StatusBar() {
       role="toolbar"
       aria-label="画布状态与缩放"
     >
+      <SimpleTooltip content="撤销（⌘/Ctrl + Z）">
+        <button
+          type="button"
+          aria-label="撤销"
+          data-testid="undo-button"
+          disabled={!canUndo}
+          onClick={undo}
+          className={cn(
+            pillButton,
+            'tw:text-muted-foreground tw:hover:bg-secondary tw:hover:text-foreground tw:disabled:pointer-events-none tw:disabled:opacity-35',
+          )}
+        >
+          <HistoryActionIcon action="undo" className="tw:text-[15px]" />
+        </button>
+      </SimpleTooltip>
+
+      <SimpleTooltip content="重做（⇧ + ⌘/Ctrl + Z）">
+        <button
+          type="button"
+          aria-label="重做"
+          data-testid="redo-button"
+          disabled={!canRedo}
+          onClick={redo}
+          className={cn(
+            pillButton,
+            'tw:text-muted-foreground tw:hover:bg-secondary tw:hover:text-foreground tw:disabled:pointer-events-none tw:disabled:opacity-35',
+          )}
+        >
+          <HistoryActionIcon action="redo" className="tw:text-[15px]" />
+        </button>
+      </SimpleTooltip>
+
+      <div className="tw:mx-1 tw:h-4 tw:w-px tw:bg-border" />
+
       <SimpleTooltip content="缩小（⌘/Ctrl + -）">
         <button
           type="button"
@@ -143,9 +182,9 @@ export function StatusBar() {
 
       <div
         data-testid="widget-count"
-        className="tw:flex tw:h-7 tw:items-center tw:gap-1.5 tw:px-1.5 tw:text-xs tw:font-medium tw:text-muted-foreground"
+        className="tw:flex tw:h-7 tw:min-w-[76px] tw:shrink-0 tw:items-center tw:gap-1.5 tw:whitespace-nowrap tw:px-2 tw:text-xs tw:font-medium tw:text-muted-foreground"
       >
-        <span>
+        <span className="tw:inline-flex tw:items-center tw:gap-1 tw:whitespace-nowrap">
           部件 <span className="tw:font-semibold tw:text-foreground">{total}</span>
         </span>
         {selectedCount > 0 && (

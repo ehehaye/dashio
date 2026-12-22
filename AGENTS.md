@@ -63,7 +63,7 @@ e2e/app.spec.ts             # Playwright 端到端用例
 - **注册表驱动**：新增部件类型时，在 `src/data/widget-registry.ts` 补充定义（默认尺寸、默认 props / 样例数据、`dataSchema`、`propFields`、图标、关键词），并在 `src/charts/config-builder.ts` 中实现对应的配置映射；未知类型统一回退为 `text`。
 - **历史记录**：所有工程修改通过 store action 提交；避免在拖拽/滑动过程中逐帧 commit，应在交互结束时一次性调用 `patchWidgetFrames` 或滑块 `onValueCommit`。
 - **纯函数优先**：`computeAlignment`、`parseImportedProject`、`buildChartConfig`、`computePreviewScale`、`formatDateTime` 等核心逻辑保持纯函数，便于测试与复用。
-- **图表懒加载**：`@antv/gpt-vis` 只能通过 `ChartWidget` 内的动态 `import()` 加载，不要在首屏模块中静态导入，以免把 2.6MB 图表引擎打进主包。
+- **图表懒加载与 CDN**：`@antv/gpt-vis` 只能通过 `ChartWidget` 内的动态 `import()` 加载，不要在首屏模块中静态导入；生产构建由 `vite.config.ts` 的 `vite-plugin-cdn-import` 将 GPT-Vis 外置到 npmmirror CDN（`defer` 加载，产物不包含 `vendor-antv`）。开发环境通过 `code-inspector-plugin` 支持点击元素跳转源码（仅 `serve` 生效）。
 - **可视化主题与界面主题解耦**：暗色模式仅切换应用外壳；画板/图表外观由 `board.theme` 与部件 `props.theme`（`inherit` 或具体主题）控制。
 
 ## 编码规范

@@ -9,7 +9,7 @@ import { TemplateDialog } from '@/components/layout/TemplateDialog';
 import { TopBar } from '@/components/layout/TopBar';
 import { OnboardingTour } from '@/components/onboarding/OnboardingTour';
 import { createBlankProject, createWidget } from '@/lib/factories';
-import { WIDGET_DRAG_MIME, ONBOARDING_STORAGE_KEY } from '@/lib/constants';
+import { WIDGET_DRAG_MIME, ONBOARDING_STORAGE_KEY, GITHUB_REPO_URL } from '@/lib/constants';
 import { buildExportPayload } from '@/lib/project-io';
 import * as projectIo from '@/lib/project-io';
 import { resetEditorStore, useEditorStore } from '@/store/editor-store';
@@ -107,7 +107,7 @@ describe('LibraryPanel 组件库', () => {
 });
 
 describe('TopBar 顶栏', () => {
-  it('编辑工程名、撤销与重做、预览、模板与主题切换', () => {
+  it('编辑工程名、预览、模板、主题切换与 GitHub 仓库入口', () => {
     const onToggleTheme = vi.fn();
     const onStartTour = vi.fn();
     renderUI(<TopBar isDark={false} onToggleTheme={onToggleTheme} onStartTour={onStartTour} />);
@@ -117,13 +117,12 @@ describe('TopBar 顶栏', () => {
     fireEvent.blur(nameInput);
     expect(state().project.name).toBe('新工程名');
 
-    expect(screen.getByRole('button', { name: '撤销' })).not.toBeDisabled();
-    expect(screen.getByRole('button', { name: '重做' })).toBeDisabled();
-    fireEvent.click(screen.getByRole('button', { name: '撤销' }));
-    expect(state().project.name).toBe('布局测试');
-    expect(screen.getByRole('button', { name: '重做' })).not.toBeDisabled();
-    fireEvent.click(screen.getByRole('button', { name: '重做' }));
-    expect(state().project.name).toBe('新工程名');
+    // 撤销 / 重做已迁移至底部状态栏
+    expect(screen.queryByRole('button', { name: '撤销' })).not.toBeInTheDocument();
+    const github = screen.getByTestId('github-link');
+    expect(github).toHaveAttribute('href', GITHUB_REPO_URL);
+    expect(github).toHaveAttribute('target', '_blank');
+    expect(github).toHaveAttribute('rel', 'noopener noreferrer');
 
     fireEvent.click(screen.getByRole('button', { name: '模板中心' }));
     expect(state().templateOpen).toBe(true);
@@ -205,6 +204,22 @@ describe('StatusBar 状态栏', () => {
     expect(screen.getByTestId('zoom-value')).toHaveTextContent('50%');
     expect(screen.getByTestId('widget-count')).toHaveTextContent('部件 2');
     expect(screen.getByTestId('widget-count')).toHaveTextContent('已选 1');
+
+    // 撤销 / 重做：初始不可用，产生历史后可往返
+    const undoButton = screen.getByTestId('undo-button');
+    const redoButton = screen.getByTestId('redo-button');
+    // 成对的回弯箭头图标：向左撤销，向右重做
+    expect(undoButton.querySelector('svg')).toHaveAttribute('data-icon', 'undo');
+    expect(redoButton.querySelector('svg')).toHaveAttribute('data-icon', 'redo');
+    expect(undoButton).toBeDisabled();
+    expect(redoButton).toBeDisabled();
+    act(() => state().renameProject('新名称'));
+    expect(undoButton).not.toBeDisabled();
+    fireEvent.click(undoButton);
+    expect(state().project.name).toBe('布局测试');
+    expect(redoButton).not.toBeDisabled();
+    fireEvent.click(redoButton);
+    expect(state().project.name).toBe('新名称');
 
     fireEvent.click(screen.getByRole('button', { name: '放大' }));
     expect(state().zoom).toBe(0.6);

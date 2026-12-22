@@ -186,6 +186,22 @@ test.describe('Dashio 端到端', () => {
     expect(errors).toEqual([]);
   });
 
+  test('图层悬停时在画布上标注对应部件', async ({ page }) => {
+    const errors = trackErrors(page);
+    await gotoApp(page);
+    await page.getByRole('tab', { name: /图层/ }).click();
+    const row = page.getByRole('listitem').filter({ hasText: '洞察文案' }).first();
+    await row.hover();
+    const highlight = page.getByTestId('layer-hover-highlight');
+    await expect(highlight).toBeVisible();
+    await expect(page.locator('[data-testid^="hover-highlight-"]')).toContainText('洞察文案');
+
+    // 移出图层列表后标注消失
+    await page.getByTestId('canvas-viewport').hover({ position: { x: 8, y: 8 } });
+    await expect(highlight).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
   test('多选、对齐、复制与删除', async ({ page }) => {
     const errors = trackErrors(page);
     await gotoApp(page);

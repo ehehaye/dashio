@@ -4,12 +4,11 @@ import {
   ClearOutlined,
   DownOutlined,
   DownloadOutlined,
+  GithubOutlined,
   MoonOutlined,
   PlayCircleOutlined,
   QuestionCircleOutlined,
-  RedoOutlined,
   SunOutlined,
-  UndoOutlined,
   UploadOutlined,
 } from '@ant-design/icons';
 import { useRef } from 'react';
@@ -25,6 +24,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { SimpleTooltip } from '@/components/ui/tooltip';
 import { CommitInput } from '@/components/inspector/FieldControls';
+import { GITHUB_REPO_URL } from '@/lib/constants';
 import { exportProjectFile, parseProjectFile } from '@/lib/project-io';
 import { useEditorStore } from '@/store/editor-store';
 import { toast } from '@/store/toast-store';
@@ -35,14 +35,10 @@ interface TopBarProps {
   onStartTour: () => void;
 }
 
-/** 顶部工具栏：品牌、工程名、撤销重做、模板、导入导出、预览与帮助 */
+/** 顶部工具栏：品牌、工程名、模板、导入导出、预览、帮助、主题切换与仓库入口 */
 export function TopBar({ isDark, onToggleTheme, onStartTour }: TopBarProps) {
   const projectName = useEditorStore((state) => state.project.name);
   const widgetsCount = useEditorStore((state) => state.project.widgets.length);
-  const canUndo = useEditorStore((state) => state.past.length > 0);
-  const canRedo = useEditorStore((state) => state.future.length > 0);
-  const undo = useEditorStore((state) => state.undo);
-  const redo = useEditorStore((state) => state.redo);
   const renameProject = useEditorStore((state) => state.renameProject);
   const clearBoard = useEditorStore((state) => state.clearBoard);
   const importProject = useEditorStore((state) => state.importProject);
@@ -112,20 +108,6 @@ export function TopBar({ isDark, onToggleTheme, onStartTour }: TopBarProps) {
         aria-label="画板名称"
         className="tw:h-8 tw:w-[150px] tw:border-transparent tw:bg-transparent tw:px-2 tw:text-[13px] tw:font-semibold tw:shadow-none tw:hover:border-border tw:hover:bg-card tw:focus-visible:border-primary tw:focus-visible:bg-card tw:xl:w-[190px]"
       />
-
-      {/* 撤销 / 重做 */}
-      <div className="tw:flex tw:shrink-0 tw:items-center tw:gap-0.5">
-        <SimpleTooltip content="撤销（⌘/Ctrl + Z）">
-          <Button variant="ghost" size="iconSm" aria-label="撤销" disabled={!canUndo} onClick={undo}>
-            <UndoOutlined />
-          </Button>
-        </SimpleTooltip>
-        <SimpleTooltip content="重做（⇧ + ⌘/Ctrl + Z）">
-          <Button variant="ghost" size="iconSm" aria-label="重做" disabled={!canRedo} onClick={redo}>
-            <RedoOutlined />
-          </Button>
-        </SimpleTooltip>
-      </div>
 
       <div className="tw:flex-1" />
 
@@ -232,6 +214,20 @@ export function TopBar({ isDark, onToggleTheme, onStartTour }: TopBarProps) {
             ) : (
               <MoonOutlined className="tw:text-[15px]" />
             )}
+          </Button>
+        </SimpleTooltip>
+
+        <SimpleTooltip content="访问 GitHub 仓库">
+          <Button asChild variant="ghost" size="iconSm">
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub 仓库"
+              data-testid="github-link"
+            >
+              <GithubOutlined className="tw:text-[16px]" />
+            </a>
           </Button>
         </SimpleTooltip>
       </div>

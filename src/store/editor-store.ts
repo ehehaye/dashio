@@ -34,6 +34,8 @@ export interface EditorState {
   past: Project[];
   future: Project[];
   selectedIds: string[];
+  /** 图层列表当前悬停的部件 id（仅用于画布临时标注，不进入历史） */
+  hoveredWidgetId: string | null;
   /** 画布缩放比例（0.1 ~ 2） */
   zoom: number;
   zoomMode: ZoomMode;
@@ -81,6 +83,7 @@ export interface EditorState {
   toggleSelection: (id: string) => void;
   selectAll: () => void;
   clearSelection: () => void;
+  setHoveredWidgetId: (id: string | null) => void;
 
   // 历史
   undo: () => void;
@@ -264,6 +267,7 @@ export const useEditorStore = create<EditorState>()((set, get) => {
     past: [],
     future: [],
     selectedIds: [],
+    hoveredWidgetId: null,
     zoom: 0.6,
     zoomMode: 'fit',
     showGrid: true,
@@ -553,6 +557,10 @@ export const useEditorStore = create<EditorState>()((set, get) => {
       state.setZoom(state.zoom + delta, 'manual');
     },
 
+    setHoveredWidgetId: (id) => {
+      if (get().hoveredWidgetId !== id) set({ hoveredWidgetId: id });
+    },
+
     toggleGrid: () => set({ showGrid: !get().showGrid }),
     setInspectorView: (view) => set({ inspectorView: view }),
     setDesignTab: (tab) => set({ designTab: tab }),
@@ -569,6 +577,7 @@ export function resetEditorStore(project: Project = createDefaultProject()): voi
     past: [],
     future: [],
     selectedIds: [],
+    hoveredWidgetId: null,
     zoom: 0.6,
     zoomMode: 'fit',
     showGrid: true,

@@ -603,6 +603,20 @@ describe('LayersPanel 图层面板', () => {
     renderUI(<LayersPanel />);
     expect(screen.getByText(/画布中还没有部件/)).toBeInTheDocument();
   });
+
+  it('鼠标悬停图层项时设置画布悬停标注，移出或卸载后清除', () => {
+    const { unmount } = renderUI(<LayersPanel />);
+    const item = screen.getByTestId('layer-item-b');
+    fireEvent.mouseEnter(item);
+    expect(state().hoveredWidgetId).toBe('b');
+    fireEvent.mouseLeave(item);
+    expect(state().hoveredWidgetId).toBeNull();
+
+    fireEvent.mouseEnter(item);
+    expect(state().hoveredWidgetId).toBe('b');
+    unmount();
+    expect(state().hoveredWidgetId).toBeNull();
+  });
 });
 
 describe('MultiSelectionPanel 多选面板', () => {

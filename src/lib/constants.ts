@@ -14,3 +14,5 @@ export const MAX_ZOOM = 2;
 export const WIDGET_DRAG_MIME = 'application/x-dashio-widget';
 /** 首次导览完成标记存储键 */
 export const ONBOARDING_STORAGE_KEY = 'dashio-studio:onboarding:v1';
+/** 项目开源仓库地址 */
+export const GITHUB_REPO_URL = 'https://github.com/ehehaye/dashio';

@@ -7,7 +7,7 @@ import {
   LockOutlined,
   UnlockOutlined,
 } from '@ant-design/icons';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { SimpleTooltip } from '@/components/ui/tooltip';
 import { getWidgetDefinition } from '@/data/widget-registry';
@@ -27,6 +27,15 @@ export function LayersPanel() {
   const moveLayer = useEditorStore((state) => state.moveLayer);
   const setInspectorView = useEditorStore((state) => state.setInspectorView);
   const setSelection = useEditorStore((state) => state.setSelection);
+  const setHoveredWidgetId = useEditorStore((state) => state.setHoveredWidgetId);
+
+  // 面板卸载时清除画布上的悬停标注
+  useEffect(
+    () => () => {
+      useEditorStore.getState().setHoveredWidgetId(null);
+    },
+    [],
+  );
 
   const dragIndexRef = useRef<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
@@ -126,6 +135,8 @@ export function LayersPanel() {
                     event.preventDefault();
                     handleDrop(index);
                   }}
+                  onMouseEnter={() => setHoveredWidgetId(widget.id)}
+                  onMouseLeave={() => setHoveredWidgetId(null)}
                   onClick={(event) => {
                     if (event.shiftKey) select(widget.id, true);
                     else {
