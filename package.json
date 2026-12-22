@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Dashio - 基于 GPT-Vis 的新一代数据可视化面板设计器",
+  "author": "hongxin.tang <hongxin.tang@hotmail.com>",
+  "license": "LGPL-3.0-only",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

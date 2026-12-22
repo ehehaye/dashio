@@ -197,4 +197,9 @@ e2e/app.spec.ts                 # Playwright 端到端用例
 - 暗色模式仅切换应用界面主题，画板及图表主题由画板「主题」独立控制，避免预览效果随编辑器外观变化。
 - 对齐/分布为整像素计算；旋转部件仍按未旋转包围盒对齐。
 - 预览中的图表复用编辑态部件渲染，拖拽控制框仅在编辑态挂载。
-- 工程尚未初始化 git 仓库，未进行任何提交；本地自动保存依赖浏览器 `localStorage`，跨设备迁移请使用导出/导入。
+- 本地自动保存依赖浏览器 `localStorage`，跨设备迁移请使用导出/导入。
+
+## 作者与协议
+
+- 作者：hongxin.tang <hongxin.tang@hotmail.com>
+- 开源协议：[GNU Lesser General Public License v3.0](LICENSE)（SPDX：`LGPL-3.0-only`）
