@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dashio —— 基于 GPT-Vis 的可视化面板设计器，拖拽、配置、预览一步到位。"
+    />
+    <meta name="theme-color" content="#3b5bff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Dashio · 数据可视化设计器</title>
+    <style>
+      html,
+      body,
+      #root {
+        height: 100%;
+        margin: 0;
+      }
+      .boot-splash {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: #f4f5f9;
+        color: #475069;
+        font:
+          500 14px/1.4 Inter,
+          'PingFang SC',
+          'Microsoft YaHei',
+          system-ui,
+          sans-serif;
+      }
+      .boot-splash__mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #3b5bff, #7c5cff);
+        animation: boot-pulse 1.2s ease-in-out infinite;
+      }
+      @keyframes boot-pulse {
+        50% {
+          transform: scale(0.86);
+          opacity: 0.65;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot-splash"><span class="boot-splash__mark"></span><span>Dashio 正在启动…</span></div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
