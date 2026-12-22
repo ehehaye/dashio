@@ -161,6 +161,68 @@ test.describe('Dashio 端到端', () => {
     expect(errors).toEqual([]);
   });
 
+  test('放大画布并滚动时 Moveable 控制框跟随选中部件', async ({ page }) => {
+    const errors = trackErrors(page);
+    await gotoApp(page);
+    const widget = page.locator('[data-widget-type="line"]').first();
+    const box = await widget.boundingBox();
+    expect(box).not.toBeNull();
+    await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    const controlBox = page.locator('.moveable-control-box');
+    await expect(controlBox).toBeVisible();
+
+    // 放大至画布出现滚动条
+    for (let i = 0; i < 8; i += 1) {
+      await page.getByRole('button', { name: '放大' }).click();
+    }
+    const viewport = page.getByTestId('canvas-viewport');
+    await expect
+      .poll(() =>
+        viewport.evaluate((el) => el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight),
+      )
+      .toBe(true);
+
+    /** 读取目标与 Moveable 控制框的屏幕位置 */
+    const measure = () =>
+      page.evaluate(() => {
+        const target = document.querySelector('[data-widget-type="line"]');
+        const control = document.querySelector<HTMLElement>('.moveable-control-box');
+        const rect = target?.getBoundingClientRect();
+        const transform = control?.style.transform ?? '';
+        const matched = /translate3d\(([-\d.]+)px,\s*([-\d.]+)px/.exec(transform);
+        return {
+          target: rect ? { left: rect.left, top: rect.top } : null,
+          control: matched ? { left: Number(matched[1]), top: Number(matched[2]) } : null,
+        };
+      });
+
+    const before = await measure();
+    expect(before.target).not.toBeNull();
+    expect(before.control).not.toBeNull();
+    expect(Math.abs(before.control!.left - before.target!.left)).toBeLessThan(2);
+    expect(Math.abs(before.control!.top - before.target!.top)).toBeLessThan(2);
+
+    // 滚动后控制框应与画布内容一起移动
+    await viewport.evaluate((el) => {
+      el.scrollLeft += 60;
+      el.scrollTop += 40;
+    });
+    await expect
+      .poll(async () => {
+        const current = await measure();
+        if (!current.target || !current.control) return Infinity;
+        return Math.max(
+          Math.abs(current.control.left - current.target.left),
+          Math.abs(current.control.top - current.target.top),
+        );
+      })
+      .toBeLessThan(2);
+    const after = await measure();
+    expect(after.target!.left).toBeLessThan(before.target!.left);
+    expect(after.control!.left).toBeLessThan(before.control!.left);
+    expect(errors).toEqual([]);
+  });
+
   test('图层面板：显隐、锁定与删除保护', async ({ page }) => {
     const errors = trackErrors(page);
     await gotoApp(page);

@@ -214,7 +214,8 @@ export function CanvasWorkspace() {
       <div
         ref={viewportRef}
         data-testid="canvas-viewport"
-        className={`workspace-surface thin-scrollbar tw:h-full tw:w-full tw:overflow-auto ${showGrid ? '' : 'workspace-surface--plain'}`}
+        // 需保持 relative 定位：Moveable 计算目标坐标时依赖 offsetParent 链，静态定位的滚动容器会被跳过导致滚动不同步
+        className={`workspace-surface thin-scrollbar tw:relative tw:h-full tw:w-full tw:overflow-auto ${showGrid ? '' : 'workspace-surface--plain'}`}
       >
         <div
           className="tw:flex tw:items-center tw:justify-center"
@@ -311,6 +312,7 @@ export function CanvasWorkspace() {
 
                 <SelectionOverlay
                   boardRef={boardRef}
+                  scrollContainerRef={viewportRef}
                   board={board}
                   widgets={widgets}
                   zoom={zoom}

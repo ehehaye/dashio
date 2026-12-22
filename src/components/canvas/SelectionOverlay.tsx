@@ -1,9 +1,14 @@
-import { useEffect, useRef, useState, type ComponentType, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ComponentType, type Ref, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import Moveable from 'react-moveable';
 
+/** Moveable 实例通过 ref 暴露的刷新方法 */
+interface MoveableHandle {
+  updateRect: (type?: 'Start' | '' | 'End', isTarget?: boolean, isSetState?: boolean) => void;
+}
+
 /** react-moveable 的类组件泛型在 React 19 类型下推导为 never，这里收敛为显式 Props 类型 */
-const MoveableBox = Moveable as unknown as ComponentType<MoveableProps>;
+const MoveableBox = Moveable as unknown as ComponentType<MoveableProps & { ref?: Ref<MoveableHandle> }>;
 import type {
   MoveableProps,
   OnClickGroup,
@@ -25,6 +30,8 @@ import type { BoardConfig, Widget } from '@/types/dashboard';
 
 interface SelectionOverlayProps {
   boardRef: RefObject<HTMLDivElement | null>;
+  /** 画布滚动容器：滚动时需同步 Moveable 控制框的屏幕坐标 */
+  scrollContainerRef?: RefObject<HTMLElement | null>;
   board: BoardConfig;
   widgets: Widget[];
   zoom: number;
@@ -64,6 +71,7 @@ function parseTransform(
  */
 export function SelectionOverlay({
   boardRef,
+  scrollContainerRef,
   board,
   widgets,
   zoom,
@@ -81,8 +89,27 @@ export function SelectionOverlay({
   const resizeFrameRef = useRef<ResizeFrame | null>(null);
   const rotateRef = useRef<{ id: string; rotation: number } | null>(null);
   const elementsRef = useRef<HTMLElement[]>([]);
+  const moveableRef = useRef<MoveableHandle | null>(null);
 
   const selectedWidgets = widgets.filter((widget) => selectedIds.includes(widget.id) && widget.visible);
+
+  // 画布滚动后控制框仍在原地：滚动时通知 Moveable 重新计算目标屏幕坐标
+  useEffect(() => {
+    const container = scrollContainerRef?.current ?? window;
+    let rafId = 0;
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        moveableRef.current?.updateRect();
+      });
+    };
+    container.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      container.removeEventListener('scroll', handleScroll);
+    };
+  }, [scrollContainerRef]);
 
   // 解析选中的可交互元素（排除锁定部件）
   useEffect(() => {
@@ -309,6 +336,7 @@ export function SelectionOverlay({
 
       {createPortal(
         <MoveableBox
+          ref={moveableRef}
           key={`${zoom}:${board.width}:${board.height}:${layoutVersion}`}
           target={canTransform ? targets : undefined}
           draggable={canTransform}

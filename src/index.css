@@ -230,7 +230,8 @@
 /* ---------- React-Moveable 控制点皮肤 ---------- */
 .moveable-control-box.dashio-moveable {
   --moveable-color: #3b5bff;
-  z-index: 60 !important;
+  /* 低于组件库/配置面板（z-20）与顶栏/状态栏（z-30），放大画布时控制框不会覆盖周边界面 */
+  z-index: 15 !important;
 }
 .dashio-moveable .moveable-control {
   width: 10px !important;
