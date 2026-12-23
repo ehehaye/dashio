@@ -105,8 +105,8 @@ e2e/app.spec.ts                 # Playwright 端到端用例
 
 ## 架构与数据流
 
-- **单向数据流**：UI 事件 → Zustand action → 生成新工程快照并写入 `past` → React 订阅重渲染 → `buildChartConfig` 将部件 `type/props` 与画板主题编译为 GPT-Vis 配置 → `ChartWidget` 渲染。
-- **注册表驱动**：部件库、默认实例、属性表单、数据编辑器与配置构建全部由 `widget-registry.ts` 中的定义驱动；新增部件只需补充定义并在 `config-builder.ts` 添加配置映射。
+- **单向数据流**：UI 事件 → Zustand action → 生成新工程快照并写入 `past` → React 订阅重渲染 → `buildChartConfig` 将部件 `type/props` 与画板主题编译为 GPT-Vis 配置 → `ChartWidget` 渲染。完整的分层链路、提交与历史机制、配置编译、渲染路径及持久化闭环见 [数据流详解](docs/data-flow.md)。
+- **注册表驱动**：部件库、默认实例、属性表单、数据编辑器与配置构建全部由 `widget-registry.ts` 中的定义驱动；新增部件只需补充定义并在 `config-builder.ts` 添加配置映射，详见 [扩展一个新图表](docs/data-flow.md#十一扩展一个新图表)。
 - **纯函数边界**：对齐/分布（`computeAlignment`）、导入解析（`parseImportedProject`）、配置构建（`buildChartConfig`）、预览缩放（`computePreviewScale`）均为纯函数，便于单测与复用。
 - **画布坐标系**：画板按逻辑像素布局并通过 CSS `transform: scale(zoom)` 缩放；拖拽中的部件直接修改 DOM transform 保证跟手，结束时调用 `patchWidgetFrames` 一次性写回 store 并重排内联样式；Moveable 控制框挂载到 `document.body` 避免被缩放二次缩小。
 - **草稿隔离**：表单控件（数字、颜色、文本、滑块）与表格/JSON/文本编辑器在本地维护草稿，失焦/回车/松手时提交；外部数据变化通过 `key` 重置内层组件而非 effect 同步，规避 React Hooks 反模式。
