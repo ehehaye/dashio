@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Input, Textarea } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
+import { isHotkey } from '@/lib/hotkeys';
 import { cn, round } from '@/lib/utils';
 
 /** 折叠分区 */
@@ -376,7 +377,7 @@ export function CommitTextarea({
         commit();
       }}
       onKeyDown={(event) => {
-        if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+        if (isHotkey(event, { mod: true, key: 'Enter' })) {
           event.preventDefault();
           commit();
           event.currentTarget.blur();

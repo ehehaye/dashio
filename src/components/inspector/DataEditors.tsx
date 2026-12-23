@@ -2,6 +2,7 @@ import { DeleteOutlined, HolderOutlined, PlusOutlined } from '@ant-design/icons'
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input, Textarea } from '@/components/ui/input';
+import { isHotkey } from '@/lib/hotkeys';
 import { cn } from '@/lib/utils';
 import { useEditorStore } from '@/store/editor-store';
 import type { DataField, DataSchema, Widget } from '@/types/dashboard';
@@ -328,7 +329,7 @@ function JsonEditorInner({
           if (error) setError(null);
         }}
         onKeyDown={(event) => {
-          if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+          if (isHotkey(event, { mod: true, key: 'Enter' })) {
             event.preventDefault();
             apply();
           }
@@ -400,7 +401,7 @@ function TextEditorInner({
         onChange={(event) => setDraft(event.target.value)}
         onBlur={apply}
         onKeyDown={(event) => {
-          if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+          if (isHotkey(event, { mod: true, key: 'Enter' })) {
             event.preventDefault();
             apply();
             event.currentTarget.blur();

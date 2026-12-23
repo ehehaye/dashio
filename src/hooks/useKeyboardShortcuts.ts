@@ -1,4 +1,5 @@
 import { useEventListener } from '@reactuses/core';
+import { isHotkey } from '@/lib/hotkeys';
 import { useEditorStore } from '@/store/editor-store';
 
 /**
@@ -22,16 +23,15 @@ function isEditableTarget(target: EventTarget | null): boolean {
  * - Cmd/Ctrl + D 复制选中，Cmd/Ctrl + A 全选，Delete/Backspace 删除
  * - 方向键微移（Shift 10px），Esc 取消选择 / 退出预览
  * - Cmd/Ctrl + +/- 缩放，Cmd/Ctrl + 0 恢复 100%，Shift + 1 适应窗口
- * - ? 打开快捷键与帮助
+ * - ? 打开快捷键与帮助，Shift + G 切换网格
  */
 export function useKeyboardShortcuts(enabled: boolean): void {
   useEventListener('keydown', (event: KeyboardEvent) => {
     const state = useEditorStore.getState();
-    const mod = event.metaKey || event.ctrlKey;
-    const key = event.key.toLowerCase();
+    const hit = (spec: Parameters<typeof isHotkey>[1]) => isHotkey(event, spec);
 
     // Esc：优先退出预览
-    if (event.key === 'Escape') {
+    if (hit({ key: 'Escape' })) {
       if (state.previewOpen) {
         event.preventDefault();
         state.setPreviewOpen(false);
@@ -48,40 +48,40 @@ export function useKeyboardShortcuts(enabled: boolean): void {
     if (!enabled || isEditableTarget(event.target)) return;
     if (state.previewOpen || state.templateOpen || state.helpOpen) return;
 
-    if (event.key === '?') {
+    if (hit({ key: '?' })) {
       event.preventDefault();
       state.setHelpOpen(true);
       return;
     }
-    if (mod && key === 'z') {
+    if (hit({ mod: true, key: 'z' })) {
       event.preventDefault();
       if (event.shiftKey) state.redo();
       else state.undo();
       return;
     }
-    if (mod && key === 'y') {
+    if (hit({ mod: true, key: 'y' })) {
       event.preventDefault();
       state.redo();
       return;
     }
-    if (mod && key === 'd') {
+    if (hit({ mod: true, key: 'd' })) {
       event.preventDefault();
       if (state.selectedIds.length > 0) state.duplicateSelected();
       return;
     }
-    if (mod && key === 'a') {
+    if (hit({ mod: true, key: 'a' })) {
       event.preventDefault();
       state.selectAll();
       return;
     }
-    if (event.key === 'Delete' || event.key === 'Backspace') {
+    if (hit({ key: ['Delete', 'Backspace'] })) {
       if (state.selectedIds.length > 0) {
         event.preventDefault();
         state.removeSelected();
       }
       return;
     }
-    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    if (hit({ key: ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'] })) {
       if (state.selectedIds.length === 0) return;
       event.preventDefault();
       const step = event.shiftKey ? 10 : 1;
@@ -90,27 +90,27 @@ export function useKeyboardShortcuts(enabled: boolean): void {
       state.moveWidgetsBy(state.selectedIds, dx, dy);
       return;
     }
-    if (mod && (event.key === '=' || event.key === '+')) {
+    if (hit({ mod: true, key: ['=', '+'] })) {
       event.preventDefault();
       state.zoomBy(0.1);
       return;
     }
-    if (mod && event.key === '-') {
+    if (hit({ mod: true, key: '-' })) {
       event.preventDefault();
       state.zoomBy(-0.1);
       return;
     }
-    if (mod && event.key === '0') {
+    if (hit({ mod: true, key: '0' })) {
       event.preventDefault();
       state.setZoom(1, 'manual');
       return;
     }
-    if (event.shiftKey && event.code === 'Digit1') {
+    if (hit({ shift: true, code: 'Digit1' })) {
       event.preventDefault();
       state.setZoom(state.zoom, 'fit');
       return;
     }
-    if (event.shiftKey && key === 'g') {
+    if (hit({ shift: true, key: 'g' })) {
       event.preventDefault();
       state.toggleGrid();
     }
