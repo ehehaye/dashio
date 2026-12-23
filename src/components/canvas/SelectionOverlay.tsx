@@ -1,4 +1,12 @@
-import { useEffect, useRef, useState, type ComponentType, type Ref, type RefObject } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentType,
+  type Ref,
+  type RefObject,
+} from 'react';
 import { createPortal } from 'react-dom';
 import Moveable from 'react-moveable';
 
@@ -148,6 +156,18 @@ export function SelectionOverlay({
         : nextGuidelines,
     );
   }, [boardRef, selectedIds, widgets]);
+
+  // 选中部件的几何签名：对齐、属性编辑、撤销重做等通过 store 更新坐标时，
+  // Moveable 不会自动观测目标 transform 变化，需主动刷新控制框位置
+  const selectedGeometryKey = selectedWidgets
+    .map(
+      (widget) => `${widget.id}:${widget.x},${widget.y},${widget.width},${widget.height},${widget.rotation}`,
+    )
+    .join('|');
+
+  useLayoutEffect(() => {
+    if (targets.length > 0) moveableRef.current?.updateRect();
+  }, [selectedGeometryKey, targets, zoom, board.width, board.height, layoutVersion]);
 
   /** 记录变换开始时的部件快照 */
   const captureStart = (elements: HTMLElement[]) => {

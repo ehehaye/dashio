@@ -68,3 +68,36 @@ describe('SelectionOverlay 滚动同步', () => {
     await waitFor(() => expect(moveableSpies.updateRect).toHaveBeenCalled());
   });
 });
+
+describe('SelectionOverlay 几何同步', () => {
+  it('对齐改变部件坐标后调用 Moveable.updateRect 刷新控制框位置', () => {
+    act(() => {
+      state().addWidget('text');
+    });
+    const widget = state().project.widgets[0];
+    expect(widget).toBeTruthy();
+    if (!widget) return;
+    act(() => state().select(widget.id));
+
+    const boardRef = createRef<HTMLDivElement>();
+    const renderOverlay = () => (
+      <div ref={boardRef}>
+        <div data-widget-id={widget.id} className="dashio-widget" />
+        <SelectionOverlay
+          boardRef={boardRef}
+          board={state().project.board}
+          widgets={state().project.widgets}
+          zoom={1}
+        />
+      </div>
+    );
+
+    const { rerender } = render(renderOverlay());
+    moveableSpies.updateRect.mockClear();
+
+    act(() => state().alignSelected('hcenter'));
+    rerender(renderOverlay());
+
+    expect(moveableSpies.updateRect).toHaveBeenCalled();
+  });
+});
