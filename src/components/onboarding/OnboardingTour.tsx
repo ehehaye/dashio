@@ -160,7 +160,7 @@ function TourSession({ onFinish }: { onFinish: () => void }) {
   return (
     <>
       {/* 阻断底层交互的透明遮罩：变暗效果由聚光灯的巨型阴影完成 */}
-      <div className="tw:fixed tw:inset-0 tw:z-[75]" aria-hidden data-testid="tour-backdrop" />
+      <div className="tw:fixed tw:inset-0 tw:z-75" aria-hidden data-testid="tour-backdrop" />
 
       {rect && (
         <div
@@ -175,7 +175,7 @@ function TourSession({ onFinish }: { onFinish: () => void }) {
         aria-modal="true"
         aria-label={`使用导览：${current.title}`}
         data-testid="onboarding-tour"
-        className="tw:fixed tw:z-[85] tw:w-[348px] tw:animate-pop tw:rounded-2xl tw:border tw:border-border tw:bg-card tw:p-4 tw:text-card-foreground tw:shadow-[var(--shadow-float)]"
+        className="tw:fixed tw:z-85 tw:w-87 tw:animate-pop tw:rounded-2xl tw:border tw:border-border tw:bg-card tw:p-4 tw:text-card-foreground tw:shadow-(--shadow-float)"
         style={{ left: position.left, top: position.top }}
       >
         <div className="tw:flex tw:items-start tw:justify-between tw:gap-2">

@@ -66,7 +66,7 @@ export function MultiSelectionPanel({ widgets }: { widgets: Widget[] }) {
                   type="button"
                   disabled={disabled}
                   onClick={() => alignSelected(action.mode)}
-                  className="tw:flex tw:h-[58px] tw:flex-col tw:items-center tw:justify-center tw:gap-1.5 tw:rounded-xl tw:border tw:border-border tw:bg-card tw:text-[11px] tw:font-medium tw:text-muted-foreground tw:transition-all tw:outline-none tw:hover:border-input tw:hover:bg-secondary/60 tw:hover:text-foreground tw:focus-visible:ring-2 tw:focus-visible:ring-ring/40 tw:disabled:pointer-events-none tw:disabled:opacity-40"
+                  className="tw:flex tw:h-14.5 tw:flex-col tw:items-center tw:justify-center tw:gap-1.5 tw:rounded-xl tw:border tw:border-border tw:bg-card tw:text-[11px] tw:font-medium tw:text-muted-foreground tw:transition-all tw:outline-none tw:hover:border-input tw:hover:bg-secondary/60 tw:hover:text-foreground tw:focus-visible:ring-2 tw:focus-visible:ring-ring/40 tw:disabled:pointer-events-none tw:disabled:opacity-40"
                 >
                   <span className="tw:text-[15px]">{action.icon}</span>
                   {action.label}

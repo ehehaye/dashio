@@ -36,7 +36,7 @@ export function TabsTriggerLine({ className, ...props }: ComponentProps<typeof T
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger-line"
       className={cn(
-        'tw:relative tw:inline-flex tw:h-10 tw:flex-1 tw:items-center tw:justify-center tw:gap-1.5 tw:px-2 tw:text-[13px] tw:font-medium tw:text-muted-foreground tw:transition-colors tw:outline-none tw:hover:text-foreground tw:focus-visible:ring-2 tw:focus-visible:ring-inset tw:focus-visible:ring-ring/40 tw:data-[state=active]:text-foreground tw:after:absolute tw:after:inset-x-4 tw:after:-bottom-px tw:after:h-[2px] tw:after:rounded-full tw:after:bg-transparent tw:after:transition-colors tw:data-[state=active]:after:bg-primary',
+        'tw:relative tw:inline-flex tw:h-10 tw:flex-1 tw:items-center tw:justify-center tw:gap-1.5 tw:px-2 tw:text-[13px] tw:font-medium tw:text-muted-foreground tw:transition-colors tw:outline-none tw:hover:text-foreground tw:focus-visible:ring-2 tw:focus-visible:ring-inset tw:focus-visible:ring-ring/40 tw:data-[state=active]:text-foreground tw:after:absolute tw:after:inset-x-4 tw:after:-bottom-px tw:after:h-0.5 tw:after:rounded-full tw:after:bg-transparent tw:after:transition-colors tw:data-[state=active]:after:bg-primary',
         className,
       )}
       {...props}

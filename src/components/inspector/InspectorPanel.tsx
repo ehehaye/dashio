@@ -20,7 +20,7 @@ export function InspectorPanel() {
     <aside
       data-tour="inspector"
       data-testid="inspector-panel"
-      className="tw:relative tw:z-20 tw:flex tw:h-full tw:w-[336px] tw:shrink-0 tw:flex-col tw:border-l tw:border-border tw:bg-panel tw:shadow-[-8px_0_24px_-20px_rgba(16,24,40,0.25)]"
+      className="tw:relative tw:z-20 tw:flex tw:h-full tw:w-84 tw:shrink-0 tw:flex-col tw:border-l tw:border-border tw:bg-panel tw:shadow-[-8px_0_24px_-20px_rgba(16,24,40,0.25)]"
     >
       {/* 顶层视图切换 */}
       <div

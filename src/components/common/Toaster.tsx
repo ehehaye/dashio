@@ -18,14 +18,14 @@ export function Toaster() {
   return (
     <div
       aria-live="polite"
-      className="tw:pointer-events-none tw:fixed tw:bottom-20 tw:left-1/2 tw:z-[150] tw:flex tw:w-max tw:max-w-[min(92vw,420px)] tw:-translate-x-1/2 tw:flex-col tw:items-center tw:gap-2"
+      className="tw:pointer-events-none tw:fixed tw:bottom-20 tw:left-1/2 tw:z-150 tw:flex tw:w-max tw:max-w-[min(92vw,420px)] tw:-translate-x-1/2 tw:flex-col tw:items-center tw:gap-2"
     >
       {toasts.map((item) => (
         <div
           key={item.id}
           role="status"
           className={cn(
-            'tw:pointer-events-auto tw:flex tw:w-full tw:items-center tw:gap-2.5 tw:rounded-xl tw:border tw:border-border tw:bg-popover tw:py-2.5 tw:pl-3 tw:pr-2 tw:text-popover-foreground tw:shadow-[var(--shadow-float)] tw:animate-fade-up',
+            'tw:pointer-events-auto tw:flex tw:w-full tw:items-center tw:gap-2.5 tw:rounded-xl tw:border tw:border-border tw:bg-popover tw:py-2.5 tw:pl-3 tw:pr-2 tw:text-popover-foreground tw:shadow-(--shadow-float) tw:animate-fade-up',
           )}
         >
           {ICONS[item.type]}

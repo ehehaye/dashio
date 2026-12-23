@@ -327,7 +327,7 @@ export function SelectionOverlay({
   return (
     <>
       {/* 选中描边环：所有选中项（含锁定项）高亮 */}
-      <div className="tw:pointer-events-none tw:absolute tw:inset-0 tw:z-[9000]">
+      <div className="tw:pointer-events-none tw:absolute tw:inset-0 tw:z-9000">
         {selectedWidgets.map((widget) => (
           <div
             key={widget.id}

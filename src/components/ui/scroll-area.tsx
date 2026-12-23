@@ -18,7 +18,7 @@ export function ScrollArea({
       </ScrollAreaPrimitive.Viewport>
       <ScrollAreaPrimitive.ScrollAreaScrollbar
         orientation="vertical"
-        className="tw:flex tw:touch-none tw:select-none tw:p-[2px] tw:transition-colors tw:w-2.5"
+        className="tw:flex tw:touch-none tw:select-none tw:p-0.5 tw:transition-colors tw:w-2.5"
       >
         <ScrollAreaPrimitive.ScrollAreaThumb className="tw:relative tw:flex-1 tw:rounded-full tw:bg-border tw:hover:bg-muted-foreground/40" />
       </ScrollAreaPrimitive.ScrollAreaScrollbar>

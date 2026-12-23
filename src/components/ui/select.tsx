@@ -17,7 +17,7 @@ export function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        'tw:flex tw:w-full tw:items-center tw:justify-between tw:gap-2 tw:rounded-lg tw:border tw:border-input tw:bg-card tw:px-2.5 tw:text-[13px] tw:text-foreground tw:shadow-[0_1px_2px_rgba(16,24,40,0.03)] tw:outline-none tw:transition-[border-color,box-shadow] tw:focus-visible:border-primary tw:focus-visible:ring-2 tw:focus-visible:ring-primary/15 tw:data-[placeholder]:text-muted-foreground tw:disabled:cursor-not-allowed tw:disabled:opacity-50 tw:[&_svg]:shrink-0',
+        'tw:flex tw:w-full tw:items-center tw:justify-between tw:gap-2 tw:rounded-lg tw:border tw:border-input tw:bg-card tw:px-2.5 tw:text-[13px] tw:text-foreground tw:shadow-[0_1px_2px_rgba(16,24,40,0.03)] tw:outline-none tw:transition-[border-color,box-shadow] tw:focus-visible:border-primary tw:focus-visible:ring-2 tw:focus-visible:ring-primary/15 tw:data-placeholder:text-muted-foreground tw:disabled:cursor-not-allowed tw:disabled:opacity-50 tw:[&_svg]:shrink-0',
         size === 'sm' ? 'tw:h-8' : 'tw:h-8',
         className,
       )}
@@ -44,9 +44,9 @@ export function SelectContent({
         position={position}
         sideOffset={6}
         className={cn(
-          'tw:relative tw:z-[125] tw:max-h-[min(20rem,var(--radix-select-content-available-height))] tw:min-w-[8rem] tw:overflow-hidden tw:rounded-xl tw:border tw:border-border tw:bg-popover tw:text-popover-foreground tw:shadow-[var(--shadow-float)] tw:animate-in tw:fade-in-0 tw:zoom-in-95 tw:data-[state=closed]:animate-out tw:data-[state=closed]:fade-out-0 tw:data-[state=closed]:zoom-out-95',
+          'tw:relative tw:z-125 tw:max-h-[min(20rem,var(--radix-select-content-available-height))] tw:min-w-32 tw:overflow-hidden tw:rounded-xl tw:border tw:border-border tw:bg-popover tw:text-popover-foreground tw:shadow-(--shadow-float) tw:animate-in tw:fade-in-0 tw:zoom-in-95 tw:data-[state=closed]:animate-out tw:data-[state=closed]:fade-out-0 tw:data-[state=closed]:zoom-out-95',
           position === 'popper' &&
-            'tw:w-full tw:min-w-[var(--radix-select-trigger-width)] tw:data-[side=bottom]:translate-y-0.5',
+            'tw:w-full tw:min-w-(--radix-select-trigger-width) tw:data-[side=bottom]:translate-y-0.5',
           className,
         )}
         {...props}
@@ -64,7 +64,7 @@ export function SelectItem({ className, children, ...props }: ComponentProps<typ
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        'tw:relative tw:flex tw:w-full tw:cursor-pointer tw:select-none tw:items-center tw:rounded-lg tw:py-1.5 tw:pl-2.5 tw:pr-7 tw:text-[13px] tw:text-foreground tw:outline-none tw:transition-colors tw:focus:bg-secondary tw:data-[disabled]:pointer-events-none tw:data-[disabled]:opacity-45 tw:data-[state=checked]:font-medium',
+        'tw:relative tw:flex tw:w-full tw:cursor-pointer tw:select-none tw:items-center tw:rounded-lg tw:py-1.5 tw:pl-2.5 tw:pr-7 tw:text-[13px] tw:text-foreground tw:outline-none tw:transition-colors tw:focus:bg-secondary tw:data-disabled:pointer-events-none tw:data-disabled:opacity-45 tw:data-[state=checked]:font-medium',
         className,
       )}
       {...props}

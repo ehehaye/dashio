@@ -78,7 +78,7 @@ export function FieldRow({
         <div className="tw:min-w-0">{children}</div>
       </div>
       {hint && (
-        <p className="tw:pl-[78px] tw:text-[11px] tw:leading-relaxed tw:text-muted-foreground">{hint}</p>
+        <p className="tw:pl-19.5 tw:text-[11px] tw:leading-relaxed tw:text-muted-foreground">{hint}</p>
       )}
     </div>
   );

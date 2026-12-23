@@ -229,7 +229,7 @@ export const ChartWidget = memo(function ChartWidget({ type, props, boardTheme }
       {error && (
         <div
           role="alert"
-          className="tw:absolute tw:inset-0 tw:flex tw:h-full tw:w-full tw:flex-col tw:items-center tw:justify-center tw:gap-2 tw:rounded-lg tw:bg-rose-500/[0.06] tw:px-4 tw:text-center tw:text-muted-foreground"
+          className="tw:absolute tw:inset-0 tw:flex tw:h-full tw:w-full tw:flex-col tw:items-center tw:justify-center tw:gap-2 tw:rounded-lg tw:bg-rose-500/6 tw:px-4 tw:text-center tw:text-muted-foreground"
         >
           <WarningOutlined className="tw:text-xl tw:text-rose-500" />
           <div className="tw:text-[13px] tw:font-medium tw:text-foreground">图表渲染失败</div>

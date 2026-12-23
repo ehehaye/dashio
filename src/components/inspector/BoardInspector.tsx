@@ -92,7 +92,7 @@ export function BoardInspector() {
                 )}
               >
                 <div
-                  className="tw:flex tw:h-10 tw:w-full tw:items-center tw:justify-center tw:gap-1.5 tw:rounded-lg tw:ring-1 tw:ring-inset tw:ring-black/[0.04]"
+                  className="tw:flex tw:h-10 tw:w-full tw:items-center tw:justify-center tw:gap-1.5 tw:rounded-lg tw:ring-1 tw:ring-inset tw:ring-black/4"
                   style={{
                     background:
                       theme.tone === 'dark' ? '#0f172a' : theme.tone === 'warm' ? '#f7f1e6' : '#ffffff',

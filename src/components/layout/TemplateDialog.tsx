@@ -23,7 +23,7 @@ function TemplateThumb({ template }: { template: ProjectTemplate }) {
   if (template.id === 'blank') {
     return (
       <div
-        className="tw:flex tw:aspect-[16/10] tw:w-full tw:items-center tw:justify-center tw:rounded-xl tw:border tw:border-border"
+        className="tw:flex tw:aspect-16/10 tw:w-full tw:items-center tw:justify-center tw:rounded-xl tw:border tw:border-border"
         style={{ background: bg }}
       >
         <div className="tw:flex tw:h-10 tw:w-10 tw:items-center tw:justify-center tw:rounded-xl tw:border tw:border-dashed tw:border-slate-300 tw:text-lg tw:text-slate-400">
@@ -35,7 +35,7 @@ function TemplateThumb({ template }: { template: ProjectTemplate }) {
 
   return (
     <div
-      className="tw:relative tw:aspect-[16/10] tw:w-full tw:overflow-hidden tw:rounded-xl tw:border tw:border-border tw:p-2.5"
+      className="tw:relative tw:aspect-16/10 tw:w-full tw:overflow-hidden tw:rounded-xl tw:border tw:border-border tw:p-2.5"
       style={{ background: bg }}
     >
       <div className="tw:mb-1 tw:h-1.5 tw:w-full tw:rounded-full" style={{ background: accent }} />
@@ -104,7 +104,7 @@ function TemplateThumb({ template }: { template: ProjectTemplate }) {
       {template.id === 'operations' && (
         <>
           <div className="tw:grid tw:grid-cols-[1fr_2fr] tw:gap-1.5">
-            <div className="tw:h-[54px] tw:rounded-lg tw:p-1.5" style={{ background: card }}>
+            <div className="tw:h-13.5 tw:rounded-lg tw:p-1.5" style={{ background: card }}>
               {[0, 1, 2, 3].map((i) => (
                 <div key={i} className="tw:mt-1 tw:flex tw:items-center tw:gap-1">
                   <span className="tw:h-1.5 tw:w-1.5 tw:rounded-full" style={{ background: accent }} />
@@ -115,7 +115,7 @@ function TemplateThumb({ template }: { template: ProjectTemplate }) {
                 </div>
               ))}
             </div>
-            <div className="tw:h-[54px] tw:rounded-lg tw:p-1.5" style={{ background: card }}>
+            <div className="tw:h-13.5 tw:rounded-lg tw:p-1.5" style={{ background: card }}>
               <svg viewBox="0 0 120 40" className="tw:h-full tw:w-full">
                 <path d="M2 32 C20 28 28 18 44 22 S70 28 84 12 S104 8 118 4 V40 H2 Z" fill={`${accent}22`} />
                 <path
@@ -144,7 +144,7 @@ function TemplateThumb({ template }: { template: ProjectTemplate }) {
         <>
           <div className="tw:grid tw:grid-cols-3 tw:gap-1.5">
             <div
-              className="tw:flex tw:h-[52px] tw:items-center tw:justify-center tw:rounded-lg"
+              className="tw:flex tw:h-13 tw:items-center tw:justify-center tw:rounded-lg"
               style={{ background: card }}
             >
               <div
@@ -152,7 +152,7 @@ function TemplateThumb({ template }: { template: ProjectTemplate }) {
                 style={{ borderColor: accent, borderTopColor: 'transparent' }}
               />
             </div>
-            <div className="tw:h-[52px] tw:rounded-lg tw:p-1.5" style={{ background: card }}>
+            <div className="tw:h-13 tw:rounded-lg tw:p-1.5" style={{ background: card }}>
               <svg viewBox="0 0 80 32" className="tw:h-full tw:w-full">
                 <path d="M4 6 C20 8 26 20 40 18 S60 12 76 24" fill="none" stroke={accent} strokeWidth="2" />
                 <path
@@ -163,7 +163,7 @@ function TemplateThumb({ template }: { template: ProjectTemplate }) {
                 />
               </svg>
             </div>
-            <div className="tw:relative tw:h-[52px] tw:rounded-lg" style={{ background: card }}>
+            <div className="tw:relative tw:h-13 tw:rounded-lg" style={{ background: card }}>
               {[
                 [24, 16],
                 [44, 12],

@@ -17,12 +17,12 @@ export function DialogContent({
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay
         data-slot="dialog-overlay"
-        className="tw:fixed tw:inset-0 tw:z-[100] tw:bg-[#080c1a]/50 tw:backdrop-blur-[3px] tw:animate-in tw:fade-in-0 tw:data-[state=closed]:animate-out tw:data-[state=closed]:fade-out-0"
+        className="tw:fixed tw:inset-0 tw:z-100 tw:bg-[#080c1a]/50 tw:backdrop-blur-[3px] tw:animate-in tw:fade-in-0 tw:data-[state=closed]:animate-out tw:data-[state=closed]:fade-out-0"
       />
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          'tw:fixed tw:left-1/2 tw:top-1/2 tw:z-[101] tw:grid tw:w-[calc(100%-2rem)] tw:max-w-lg tw:-translate-x-1/2 tw:-translate-y-1/2 tw:gap-4 tw:rounded-2xl tw:border tw:border-border tw:bg-card tw:p-6 tw:text-card-foreground tw:shadow-[var(--shadow-float)] tw:outline-none tw:animate-in tw:fade-in-0 tw:zoom-in-95 tw:data-[state=closed]:animate-out tw:data-[state=closed]:fade-out-0 tw:data-[state=closed]:zoom-out-95',
+          'tw:fixed tw:left-1/2 tw:top-1/2 tw:z-101 tw:grid tw:w-[calc(100%-2rem)] tw:max-w-lg tw:-translate-x-1/2 tw:-translate-y-1/2 tw:gap-4 tw:rounded-2xl tw:border tw:border-border tw:bg-card tw:p-6 tw:text-card-foreground tw:shadow-(--shadow-float) tw:outline-none tw:animate-in tw:fade-in-0 tw:zoom-in-95 tw:data-[state=closed]:animate-out tw:data-[state=closed]:fade-out-0 tw:data-[state=closed]:zoom-out-95',
           className,
         )}
         {...props}

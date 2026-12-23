@@ -41,7 +41,7 @@ function PreviewSession() {
       role="dialog"
       aria-modal="true"
       aria-label={`${projectName} 预览`}
-      className="preview-mode tw:fixed tw:inset-0 tw:z-[90] tw:flex tw:items-center tw:justify-center tw:overflow-hidden tw:bg-[#070a12]"
+      className="preview-mode tw:fixed tw:inset-0 tw:z-90 tw:flex tw:items-center tw:justify-center tw:overflow-hidden tw:bg-[#070a12]"
     >
       {/* 背景光晕 */}
       <div
@@ -70,7 +70,7 @@ function PreviewSession() {
           <BoardFrame
             board={board}
             testId="preview-board"
-            className="tw:rounded-[4px] tw:shadow-[0_40px_120px_-30px_rgba(0,0,0,0.85)] tw:ring-1 tw:ring-white/10"
+            className="tw:rounded-4px tw:shadow-[0_40px_120px_-30px_rgba(0,0,0,0.85)] tw:ring-1 tw:ring-white/10"
           >
             {visibleWidgets.map((widget) => (
               <WidgetView key={widget.id} widget={widget} boardTheme={board.theme} />
@@ -87,14 +87,14 @@ function PreviewSession() {
       {/* 顶部悬浮控制条 */}
       <div className="tw:absolute tw:left-1/2 tw:top-3 tw:z-10 tw:flex tw:-translate-x-1/2 tw:items-center tw:gap-2 tw:rounded-2xl tw:border tw:border-white/10 tw:bg-[#111522]/90 tw:px-2 tw:py-1.5 tw:text-white tw:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] tw:backdrop-blur-xl">
         <div className="tw:flex tw:items-center tw:gap-2 tw:pl-2">
-          <span className="tw:flex tw:h-5 tw:w-5 tw:items-center tw:justify-center tw:rounded-md tw:bg-gradient-to-br tw:from-[#3b5bff] tw:to-[#7c5cff]">
+          <span className="tw:flex tw:h-5 tw:w-5 tw:items-center tw:justify-center tw:rounded-md tw:bg-linear-to-br tw:from-[#3b5bff] tw:to-[#7c5cff]">
             <svg width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden>
               <rect x="2" y="9" width="3.2" height="7" rx="1.2" fill="white" fillOpacity="0.85" />
               <rect x="7.4" y="5.5" width="3.2" height="10.5" rx="1.2" fill="white" />
               <rect x="12.8" y="2" width="3.2" height="14" rx="1.2" fill="white" fillOpacity="0.78" />
             </svg>
           </span>
-          <span className="tw:max-w-[200px] tw:truncate tw:text-[13px] tw:font-semibold">{projectName}</span>
+          <span className="tw:max-w-50 tw:truncate tw:text-[13px] tw:font-semibold">{projectName}</span>
           <span className="tw:rounded-md tw:bg-white/10 tw:px-1.5 tw:py-0.5 tw:text-[10px] tw:font-medium tw:text-white/75">
             预览
           </span>

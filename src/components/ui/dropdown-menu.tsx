@@ -21,7 +21,7 @@ export function DropdownMenuContent({
         sideOffset={sideOffset}
         align={align}
         className={cn(
-          'tw:z-[120] tw:min-w-[10rem] tw:overflow-hidden tw:rounded-xl tw:border tw:border-border tw:bg-popover tw:p-1.5 tw:text-popover-foreground tw:shadow-[var(--shadow-float)] tw:animate-in tw:fade-in-0 tw:zoom-in-95 tw:data-[state=closed]:animate-out tw:data-[state=closed]:fade-out-0 tw:data-[state=closed]:zoom-out-95',
+          'tw:z-120 tw:min-w-40 tw:overflow-hidden tw:rounded-xl tw:border tw:border-border tw:bg-popover tw:p-1.5 tw:text-popover-foreground tw:shadow-(--shadow-float) tw:animate-in tw:fade-in-0 tw:zoom-in-95 tw:data-[state=closed]:animate-out tw:data-[state=closed]:fade-out-0 tw:data-[state=closed]:zoom-out-95',
           className,
         )}
         {...props}
@@ -39,7 +39,7 @@ export function DropdownMenuItem({
     <DropdownMenuPrimitive.Item
       data-slot="dropdown-menu-item"
       className={cn(
-        'tw:relative tw:flex tw:cursor-pointer tw:select-none tw:items-center tw:gap-2 tw:rounded-lg tw:px-2.5 tw:py-2 tw:text-[13px] tw:text-foreground tw:outline-none tw:transition-colors tw:focus:bg-secondary tw:data-[disabled]:pointer-events-none tw:data-[disabled]:opacity-45 tw:[&_svg]:shrink-0',
+        'tw:relative tw:flex tw:cursor-pointer tw:select-none tw:items-center tw:gap-2 tw:rounded-lg tw:px-2.5 tw:py-2 tw:text-[13px] tw:text-foreground tw:outline-none tw:transition-colors tw:focus:bg-secondary tw:data-disabled:pointer-events-none tw:data-disabled:opacity-45 tw:[&_svg]:shrink-0',
         inset && 'tw:pl-8',
         className,
       )}

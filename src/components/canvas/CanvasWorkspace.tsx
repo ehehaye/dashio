@@ -239,7 +239,7 @@ export function CanvasWorkspace() {
               <BoardFrame
                 ref={boardRef}
                 board={board}
-                className="tw:rounded-[2px] tw:shadow-[0_24px_70px_-24px_rgba(15,23,42,0.45)] tw:ring-1 tw:ring-slate-900/[0.06] tw:dark:ring-white/10"
+                className="tw:rounded-[2px] tw:shadow-[0_24px_70px_-24px_rgba(15,23,42,0.45)] tw:ring-1 tw:ring-slate-900/6 tw:dark:ring-white/10"
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={finishMarquee}
@@ -257,7 +257,7 @@ export function CanvasWorkspace() {
                 {hoveredWidget && (
                   <div
                     data-testid="layer-hover-highlight"
-                    className="tw:pointer-events-none tw:absolute tw:inset-0 tw:z-[9200]"
+                    className="tw:pointer-events-none tw:absolute tw:inset-0 tw:z-9200"
                   >
                     <div
                       data-testid={`hover-highlight-${hoveredWidget.id}`}
@@ -290,7 +290,7 @@ export function CanvasWorkspace() {
                     className="tw:pointer-events-none tw:absolute tw:inset-0 tw:z-0 tw:flex tw:flex-col tw:items-center tw:justify-center tw:gap-6 tw:text-center"
                     style={{ color: 'var(--muted-foreground)' }}
                   >
-                    <div className="tw:flex tw:h-[112px] tw:w-[112px] tw:items-center tw:justify-center tw:rounded-[32px] tw:border tw:border-dashed tw:border-border tw:bg-secondary/60">
+                    <div className="tw:flex tw:h-28 tw:w-28 tw:items-center tw:justify-center tw:rounded-4xl tw:border tw:border-dashed tw:border-border tw:bg-secondary/60">
                       <AppstoreAddOutlined className="tw:text-[52px] tw:opacity-60" />
                     </div>
                     <div className="tw:flex tw:flex-col tw:gap-2">
@@ -305,7 +305,7 @@ export function CanvasWorkspace() {
                 {marqueeRect && (
                   <div
                     data-testid="marquee"
-                    className="tw:pointer-events-none tw:absolute tw:z-[9500] tw:rounded-[4px] tw:border-[1.5px] tw:border-primary tw:bg-primary/10"
+                    className="tw:pointer-events-none tw:absolute tw:z-9500 tw:rounded-4px tw:border-[1.5px] tw:border-primary tw:bg-primary/10"
                     style={marqueeRect}
                   />
                 )}

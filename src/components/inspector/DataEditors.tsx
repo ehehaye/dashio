@@ -179,7 +179,7 @@ function DataTableEditorInner({
                               );
                               commit(next);
                             }}
-                            className="tw:h-3.5 tw:w-3.5 tw:cursor-pointer tw:rounded tw:border-input tw:accent-[var(--primary)]"
+                            className="tw:h-3.5 tw:w-3.5 tw:cursor-pointer tw:rounded tw:border-input tw:accent-(--primary)"
                           />
                         </div>
                       </td>
@@ -207,7 +207,7 @@ function DataTableEditorInner({
                         onBlur={commitDraft}
                         onKeyDown={handleInputKeyDown}
                         className={cn(
-                          'tw:h-7 tw:min-w-[58px] tw:rounded-md tw:px-1.5 tw:py-0 tw:text-xs tw:shadow-none',
+                          'tw:h-7 tw:min-w-14.5 tw:rounded-md tw:px-1.5 tw:py-0 tw:text-xs tw:shadow-none',
                           field.type === 'number' && 'tw:tabular-nums',
                         )}
                       />
@@ -334,7 +334,7 @@ function JsonEditorInner({
           }
         }}
         className={cn(
-          'thin-scrollbar tw:min-h-[210px] tw:max-h-[360px] tw:resize-y tw:font-mono tw:text-xs tw:leading-relaxed',
+          'thin-scrollbar tw:min-h-52.5 tw:max-h-90 tw:resize-y tw:font-mono tw:text-xs tw:leading-relaxed',
           error && 'tw:border-rose-400 tw:focus-visible:border-rose-400 tw:focus-visible:ring-rose-400/15',
         )}
       />
@@ -406,7 +406,7 @@ function TextEditorInner({
             event.currentTarget.blur();
           }
         }}
-        className="thin-scrollbar tw:min-h-[240px] tw:resize-y tw:font-mono tw:text-xs tw:leading-relaxed"
+        className="thin-scrollbar tw:min-h-60 tw:resize-y tw:font-mono tw:text-xs tw:leading-relaxed"
       />
       <Button size="sm" onClick={apply} disabled={!dirty} className="tw:w-full">
         {dirty ? '应用文本' : '已同步'}

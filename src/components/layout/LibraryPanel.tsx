@@ -90,7 +90,7 @@ export function LibraryPanel() {
     return (
       <aside
         data-tour="library"
-        className="tw:relative tw:z-20 tw:flex tw:h-full tw:w-[52px] tw:shrink-0 tw:flex-col tw:items-center tw:gap-3 tw:border-r tw:border-border tw:bg-panel tw:py-3"
+        className="tw:relative tw:z-20 tw:flex tw:h-full tw:w-13 tw:shrink-0 tw:flex-col tw:items-center tw:gap-3 tw:border-r tw:border-border tw:bg-panel tw:py-3"
       >
         <SimpleTooltip content="展开组件库" side="right">
           <button
@@ -122,7 +122,7 @@ export function LibraryPanel() {
     <aside
       data-tour="library"
       data-testid="library-panel"
-      className="tw:relative tw:z-20 tw:flex tw:h-full tw:w-[276px] tw:shrink-0 tw:flex-col tw:border-r tw:border-border tw:bg-panel"
+      className="tw:relative tw:z-20 tw:flex tw:h-full tw:w-69 tw:shrink-0 tw:flex-col tw:border-r tw:border-border tw:bg-panel"
     >
       {/* 标题栏 */}
       <div className="tw:flex tw:h-12 tw:shrink-0 tw:items-center tw:justify-between tw:border-b tw:border-border/70 tw:px-4">
@@ -252,7 +252,7 @@ export function LibraryPanel() {
                         aria-label={`添加${definition.label}`}
                         onClick={() => handleAdd(definition)}
                         onDragStart={(event) => handleDragStart(event, definition)}
-                        className="tw:group tw:relative tw:flex tw:min-h-[78px] tw:cursor-grab tw:flex-col tw:items-start tw:gap-1.5 tw:rounded-xl tw:border tw:border-border/80 tw:bg-card tw:p-2.5 tw:text-left tw:transition-all tw:duration-150 tw:hover:-translate-y-0.5 tw:hover:border-primary/40 tw:hover:shadow-[0_6px_18px_-10px_rgba(59,91,255,0.45)] tw:focus-visible:ring-2 tw:focus-visible:ring-ring/40 tw:outline-none tw:active:cursor-grabbing tw:active:scale-[0.98]"
+                        className="tw:group tw:relative tw:flex tw:min-h-19.5 tw:cursor-grab tw:flex-col tw:items-start tw:gap-1.5 tw:rounded-xl tw:border tw:border-border/80 tw:bg-card tw:p-2.5 tw:text-left tw:transition-all tw:duration-150 tw:hover:-translate-y-0.5 tw:hover:border-primary/40 tw:hover:shadow-[0_6px_18px_-10px_rgba(59,91,255,0.45)] tw:focus-visible:ring-2 tw:focus-visible:ring-ring/40 tw:outline-none tw:active:cursor-grabbing tw:active:scale-[0.98]"
                       >
                         <span className="tw:flex tw:w-full tw:items-center tw:justify-between">
                           <span className="tw:flex tw:h-7 tw:w-7 tw:items-center tw:justify-center tw:rounded-lg tw:bg-accent tw:text-[14px] tw:text-primary tw:transition-transform tw:duration-150 tw:group-hover:scale-105">

@@ -35,7 +35,7 @@ export function StatusBar() {
     <div
       data-tour="statusbar"
       data-testid="statusbar"
-      className="tw:absolute tw:bottom-4 tw:left-1/2 tw:z-30 tw:flex tw:-translate-x-1/2 tw:items-center tw:gap-1 tw:rounded-2xl tw:border tw:border-border tw:bg-panel/95 tw:px-2 tw:py-1.5 tw:shadow-[var(--shadow-float)] tw:backdrop-blur-xl"
+      className="tw:absolute tw:bottom-4 tw:left-1/2 tw:z-30 tw:flex tw:-translate-x-1/2 tw:items-center tw:gap-1 tw:rounded-2xl tw:border tw:border-border tw:bg-panel/95 tw:px-2 tw:py-1.5 tw:shadow-(--shadow-float) tw:backdrop-blur-xl"
       role="toolbar"
       aria-label="画布状态与缩放"
     >
@@ -182,7 +182,7 @@ export function StatusBar() {
 
       <div
         data-testid="widget-count"
-        className="tw:flex tw:h-7 tw:min-w-[76px] tw:shrink-0 tw:items-center tw:gap-1.5 tw:whitespace-nowrap tw:px-2 tw:text-xs tw:font-medium tw:text-muted-foreground"
+        className="tw:flex tw:h-7 tw:min-w-19 tw:shrink-0 tw:items-center tw:gap-1.5 tw:whitespace-nowrap tw:px-2 tw:text-xs tw:font-medium tw:text-muted-foreground"
       >
         <span className="tw:inline-flex tw:items-center tw:gap-1 tw:whitespace-nowrap">
           部件 <span className="tw:font-semibold tw:text-foreground">{total}</span>

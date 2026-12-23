@@ -85,7 +85,7 @@ export function TopBar({ isDark, onToggleTheme, onStartTour }: TopBarProps) {
     >
       {/* 品牌 */}
       <div className="tw:flex tw:shrink-0 tw:items-center tw:gap-2.5 tw:pl-1 tw:pr-1">
-        <div className="tw:flex tw:h-8 tw:w-8 tw:items-center tw:justify-center tw:rounded-[10px] tw:bg-gradient-to-br tw:from-[#3b5bff] tw:to-[#7c5cff] tw:shadow-[0_4px_12px_-3px_rgba(59,91,255,0.55)]">
+        <div className="tw:flex tw:h-8 tw:w-8 tw:items-center tw:justify-center tw:rounded-[10px] tw:bg-linear-to-br tw:from-[#3b5bff] tw:to-[#7c5cff] tw:shadow-[0_4px_12px_-3px_rgba(59,91,255,0.55)]">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
             <rect x="2" y="9" width="3.2" height="7" rx="1.2" fill="white" fillOpacity="0.85" />
             <rect x="7.4" y="5.5" width="3.2" height="10.5" rx="1.2" fill="white" />
@@ -106,14 +106,14 @@ export function TopBar({ isDark, onToggleTheme, onStartTour }: TopBarProps) {
         onCommit={(next) => renameProject(next)}
         testId="project-name-input"
         aria-label="画板名称"
-        className="tw:h-8 tw:w-[150px] tw:border-transparent tw:bg-transparent tw:px-2 tw:text-[13px] tw:font-semibold tw:shadow-none tw:hover:border-border tw:hover:bg-card tw:focus-visible:border-primary tw:focus-visible:bg-card tw:xl:w-[190px]"
+        className="tw:h-8 tw:w-37.5 tw:border-transparent tw:bg-transparent tw:px-2 tw:text-[13px] tw:font-semibold tw:shadow-none tw:hover:border-border tw:hover:bg-card tw:focus-visible:border-primary tw:focus-visible:bg-card tw:xl:w-47.5"
       />
 
       <div className="tw:flex-1" />
 
       {/* 自动保存状态 */}
       <div
-        className="tw:mr-1 tw:hidden tw:items-center tw:gap-1.5 tw:rounded-full tw:bg-emerald-500/[0.08] tw:px-2.5 tw:py-1 tw:text-[11px] tw:font-medium tw:text-emerald-700 tw:dark:text-emerald-400 tw:lg:flex"
+        className="tw:mr-1 tw:hidden tw:items-center tw:gap-1.5 tw:rounded-full tw:bg-emerald-500/8 tw:px-2.5 tw:py-1 tw:text-[11px] tw:font-medium tw:text-emerald-700 tw:dark:text-emerald-400 tw:lg:flex"
         title="修改会自动保存到本地浏览器"
       >
         <CheckCircleFilled className="tw:text-[11px]" />

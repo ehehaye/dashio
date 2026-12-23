@@ -103,7 +103,7 @@ export function HelpDialog({ onStartTour }: { onStartTour: () => void }) {
                 key={tip}
                 className="tw:flex tw:items-start tw:gap-2 tw:rounded-lg tw:bg-muted/40 tw:px-2.5 tw:py-2 tw:text-xs tw:leading-relaxed tw:text-muted-foreground"
               >
-                <span className="tw:mt-[5px] tw:h-1.5 tw:w-1.5 tw:shrink-0 tw:rounded-full tw:bg-primary" />
+                <span className="tw:mt-1.25 tw:h-1.5 tw:w-1.5 tw:shrink-0 tw:rounded-full tw:bg-primary" />
                 {tip}
               </li>
             ))}

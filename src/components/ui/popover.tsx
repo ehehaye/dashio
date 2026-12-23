@@ -19,7 +19,7 @@ export function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          'tw:z-[125] tw:w-72 tw:rounded-xl tw:border tw:border-border tw:bg-popover tw:p-3 tw:text-popover-foreground tw:shadow-[var(--shadow-float)] tw:outline-none tw:animate-in tw:fade-in-0 tw:zoom-in-95 tw:data-[state=closed]:animate-out tw:data-[state=closed]:fade-out-0 tw:data-[state=closed]:zoom-out-95',
+          'tw:z-125 tw:w-72 tw:rounded-xl tw:border tw:border-border tw:bg-popover tw:p-3 tw:text-popover-foreground tw:shadow-(--shadow-float) tw:outline-none tw:animate-in tw:fade-in-0 tw:zoom-in-95 tw:data-[state=closed]:animate-out tw:data-[state=closed]:fade-out-0 tw:data-[state=closed]:zoom-out-95',
           className,
         )}
         {...props}
